@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carte de Profil</title>
+    <link rel="stylesheet" href="new.css" />
+  </head>
+
+  <body>
+    <div class="card">
+      <img
+        src="C:\Users\User\Desktop\sorpion.talla\new projet test 1\assets\profil.jpg"
+        alt="Photo de profil"
+        class="photo"
+        id="profileImage"
+      />
+
+      <h1>Orion</h1>
+      <p class="description">
+        Élève passionné de programmation, astronomie et sport.
+      </p>
+
+      <div id="imageOptions">
+        <img
+          src="C:\Users\User\Desktop\sorpion.talla\new projet test 1\assets\téléchargement (1).jpeg"
+          class="option"
+        />
+        <img
+          src="C:\Users\User\Desktop\sorpion.talla\new projet test 1\assets\téléchargement (2).jpeg"
+          class="option"
+        />
+        <img
+          src="C:\Users\User\Desktop\sorpion.talla\new projet test 1\assets\téléchargement.jpeg"
+          class="option"
+        />
+      </div>
+
+      <div class="links">
+        <a
+          href="https://avatars.lunik-creations.fr/"
+          target="_blank"
+          class="btn"
+        >
+          créér ma photo de profil
+        </a>
+      </div>
+
+      <!-- 🔥 Zone Avatar Enfant Coloré (DiceBear Adventurer) -->
+      <div class="dicebear">
+        <input type="text" id="pseudo" placeholder="Entre ton nom" />
+        <select id="genderSelect">
+          <option value="male">Garçon</option>
+          <option value="female">Fille</option>
+          <option value="neutral">Neutre</option>
+        </select>
+        <button id="generer">Avatar Enfant Coloré</button>
+      </div>
+
+      <!-- 🔥 Upload classique -->
+      <input
+        type="file"
+        id="uploadLocal"
+        accept="image/*"
+        style="margin-top: 15px"
+      />
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const profileImage = document.getElementById("profileImage");
+
+        // 📌 Cliquer sur les images pré-installées
+        document.querySelectorAll(".option").forEach((img) => {
+          img.addEventListener("click", () => {
+            profileImage.src = img.src;
+          });
+        });
+
+        // 📌 Upload local
+        document
+          .getElementById("uploadLocal")
+          .addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+              profileImage.src = URL.createObjectURL(file);
+            }
+          });
+
+        // 📌 Avatar enfant coloré avec genre (DiceBear Adventurer)
+        document.getElementById("generer").addEventListener("click", () => {
+          const pseudo = document.getElementById("pseudo").value.trim();
+          const gender = document.getElementById("genderSelect").value;
+          if (pseudo === "") return;
+
+          const url = `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(
+            pseudo
+          )}&options[gender]=${gender}`;
+
+          profileImage.src = url;
+        });
+      });
+    </script>
+  </body>
+</html>
